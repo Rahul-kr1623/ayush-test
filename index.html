@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VIT Bhopal - VTOP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy-dark:#0c2a4d;
+    --navy:#123a63;
+    --blue-mid:#1d5691;
+    --blue-light:#2f7bc4;
+    --gold-top:#f6c445;
+    --gold-bot:#d99a13;
+    --text-red:#c23a55;
+    --border-blue:#4a86bd;
+    --peach:#fce8cf;
+    --grey-cell:#e7eaed;
+    --page-bg:#e6e9ec;
+    --icon-blue:#a9c6e6;
+  }
+  *{box-sizing:border-box;}
+  html,body{
+    margin:0;
+    font-family:"Open Sans", Arial, Helvetica, sans-serif;
+    background:var(--page-bg);
+    color:#232323;
+  }
+
+  /* ===== Top bar ===== */
+  .topbar{
+    background:linear-gradient(90deg,var(--navy-dark) 0%, var(--blue-mid) 55%, var(--blue-light) 100%);
+    display:flex;
+    align-items:center;
+    padding:9px 10px;
+    color:#fff;
+    gap:10px;
+  }
+  .icon-btn{
+    width:22px;
+    height:22px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-shrink:0;
+  }
+  .icon-btn svg{width:18px;height:18px;stroke:#eaf1fb;fill:none;}
+  .brand{
+    display:flex;
+    align-items:baseline;
+    gap:8px;
+    flex:1;
+    min-width:0;
+  }
+  .brand .logo{
+    font-weight:800;
+    font-size:18px;
+    font-style:italic;
+    letter-spacing:.5px;
+    white-space:nowrap;
+  }
+  .brand .campus{
+    font-size:10.5px;
+    opacity:.85;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+  }
+  .topbar .right-icons{
+    display:flex;
+    gap:16px;
+    margin-left:auto;
+  }
+  @media (max-width:420px){
+    .brand .campus{font-size:9.5px;}
+    .topbar{padding:8px 6px;gap:6px;}
+    .topbar .right-icons{gap:12px;}
+  }
+
+  /* ===== Layout ===== */
+  .layout{
+    display:flex;
+    max-width:1400px;
+    margin:0 auto;
+    align-items:stretch;
+  }
+
+  .sidebar{
+    background:var(--navy-dark);
+    width:30px;
+    flex-shrink:0;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    padding:10px 0;
+    gap:13px;
+    min-height:600px;
+  }
+  .sidebar svg{
+    width:15px;
+    height:15px;
+    stroke:var(--icon-blue);
+    fill:none;
+    stroke-width:1.6;
+  }
+  @media (max-width:420px){
+    .sidebar{width:24px;gap:11px;padding-top:8px;}
+    .sidebar svg{width:13px;height:13px;}
+  }
+
+  .content-area{
+    flex:1;
+    padding:14px;
+    min-width:0;
+  }
+  @media (max-width:420px){
+    .content-area{padding:8px 6px;}
+  }
+
+  .card{
+    background:#fff;
+    border:1px solid #d3d9e0;
+    padding:18px;
+    max-width:1300px;
+    margin:0 auto;
+  }
+  @media (max-width:420px){
+    .card{padding:10px 8px;}
+  }
+
+  /* ===== Profile header ===== */
+  .profile-header{
+    display:flex;
+    gap:18px;
+    align-items:flex-start;
+    padding-bottom:16px;
+    border-bottom:1px solid #e5e8eb;
+    flex-wrap:wrap;
+  }
+  .profile-photo-wrap{
+    text-align:center;
+    flex-shrink:0;
+  }
+  .profile-photo{
+    width:78px;
+    height:88px;
+    object-fit:cover;
+    border:1px solid #9fb3c8;
+    display:block;
+    background:#f1f1f1;
+  }
+  .profile-name{
+    font-weight:bold;
+    font-size:11.5px;
+    margin-top:6px;
+    letter-spacing:.3px;
+  }
+
+  .info-grid{
+    flex:1;
+    min-width:220px;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    column-gap:24px;
+    row-gap:14px;
+    font-size:12.5px;
+    line-height:1.7;
+  }
+  .info-label{
+    color:var(--text-red);
+    font-weight:bold;
+    font-family:"Open Sans", Arial, sans-serif;
+    font-size:14px;
+    margin:0 0 5px;
+    padding:6.25px 0;
+    display:inline-block;
+  }
+  .info-value{
+    color:#212529;
+    font-family:"Open Sans", Arial, sans-serif;
+    font-size:14px;
+    word-break:break-word;
+  }
+  @media (max-width:520px){
+    .info-grid{
+      grid-template-columns:1fr;
+      row-gap:12px;
+      font-size:12px;
+    }
+    .profile-photo{width:68px;height:78px;}
+  }
+
+  /* ===== Accordion ===== */
+  .accordion{margin-top:16px;}
+  .section-header{
+    background:linear-gradient(90deg,var(--navy-dark) 0%, var(--blue-light) 100%);
+    color:#fff;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:10px 14px;
+    margin-bottom:12px;
+    cursor:pointer;
+    font-size:13.5px;
+    font-weight:700;
+    letter-spacing:.4px;
+    user-select:none;
+  }
+  .section-header .icon-badge{
+    background:linear-gradient(160deg,var(--gold-top),var(--gold-bot));
+    width:24px;
+    height:20px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:2px;
+    flex-shrink:0;
+  }
+  .section-header .icon-badge svg{
+    width:13px;
+    height:13px;
+    stroke:#1a1a1a;
+    fill:none;
+    stroke-width:1.8;
+  }
+  .section-header .label{flex:1;}
+  .section-header .chevron{
+    font-size:11px;
+    transition:transform .2s ease;
+    flex-shrink:0;
+  }
+  .section-header.open .chevron{transform:rotate(180deg);}
+
+  @media (max-width:420px){
+    .section-header{padding:9px 10px;font-size:12px;gap:8px;}
+    .section-header .icon-badge{width:20px;height:18px;}
+    .section-header .icon-badge svg{width:11px;height:11px;}
+  }
+
+  .section-body{
+    display:none;
+    padding:0 2px 14px 2px;
+    font-size:12.5px;
+    color:#444;
+  }
+  .section-body.open{display:block;}
+
+  /* ===== Hostel table ===== */
+  .info-table{
+    width:100%;
+    border-collapse:collapse;
+    border:1px solid var(--border-blue);
+    font-size:12.5px;
+  }
+  .info-table td{
+    padding:9px 12px;
+    border:1px solid var(--border-blue);
+    vertical-align:top;
+  }
+  .info-table tr td:first-child{
+    background:var(--grey-cell);
+    font-weight:bold;
+    width:38%;
+    color:#212529;
+    font-family:"Open Sans", Arial, sans-serif;
+    font-size:14px;
+  }
+  .info-table tr td:last-child{
+    background:var(--peach);
+    color:#212529;
+    font-family:"Open Sans", Arial, sans-serif;
+    font-size:14px;
+  }
+
+  @media (max-width:460px){
+    .info-table td{
+      padding:8px 8px;
+      font-size:11.5px;
+    }
+    .info-table tr td:first-child{
+      width:36%;
+    }
+    .info-table tr td:last-child{
+      width:64%;
+      font-size:11.5px;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="icon-btn">
+      <svg viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </div>
+    <div class="brand">
+      <span class="logo">VIT</span>
+      <span class="campus">(Bhopal Campus)</span>
+    </div>
+    <div class="right-icons">
+      <div class="icon-btn">
+        <svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>
+      </div>
+      <div class="icon-btn">
+        <svg viewBox="0 0 24 24"><path d="M6 9V3h12v6"/><rect x="4" y="9" width="16" height="8" rx="1"/><path d="M6 17v4h12v-4"/></svg>
+      </div>
+      <div class="icon-btn">
+        <svg viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </div>
+    </div>
+  </div>
+
+  <div class="layout">
+    <div class="sidebar">
+      <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+      <svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="1"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="11" x2="12" y2="16"/><circle cx="12" cy="8" r="0.5"/></svg>
+      <svg viewBox="0 0 24 24"><path d="M4 20c0-4 3.5-6 8-6s8 2 8 6"/><circle cx="12" cy="7" r="4"/></svg>
+      <svg viewBox="0 0 24 24"><path d="M4 19V6l8-3 8 3v13"/><line x1="4" y1="19" x2="20" y2="19"/><line x1="9" y1="19" x2="9" y2="12"/><line x1="15" y1="19" x2="15" y2="12"/></svg>
+      <svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><line x1="8" y1="4" x2="8" y2="20"/><line x1="16" y1="4" x2="16" y2="20"/></svg>
+      <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h7"/></svg>
+      <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/></svg>
+      <svg viewBox="0 0 24 24"><path d="M6 3l12 18M18 3L6 21"/></svg>
+      <svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>
+      <svg viewBox="0 0 24 24"><path d="M8 21l4-13 4 13"/><path d="M6 8h12"/></svg>
+      <svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="1"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+    </div>
+
+    <div class="content-area">
+      <div class="card">
+
+        <!-- Profile header -->
+        <div class="profile-header">
+          <div class="profile-photo-wrap">
+            <img class="profile-photo" src="img.jpeg" alt="Profile photo">
+            <div class="profile-name">AYUSH GUPTA</div>
+          </div>
+
+          <div class="info-grid">
+            <div>
+              <div><span class="info-label">REGISTER NUMBER:</span> <span class="info-value">24BSA10122</span></div>
+            </div>
+            <div>
+              <div><span class="info-label">VIT EMAIL:</span> <span class="info-value">ayush.24bsa10122@vitbhopal.ac.in</span></div>
+            </div>
+            <div>
+              <div class="info-label">PROGRAM &amp; BRANCH:</div>
+              <div class="info-value">BTECH - Computer Science and Engineering</div>
+            </div>
+            <div>
+              <div class="info-label">SCHOOL NAME:</div>
+              <div class="info-value">School of Computer Science and Engineering (SCOPE)</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Accordion -->
+        <div class="accordion">
+
+          <div class="section-header" data-target="personal">
+            <span class="icon-badge">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.5-7 8-7s8 3 8 7"/></svg>
+            </span>
+            <span class="label">PERSONAL INFORMATION</span>
+            <span class="chevron">&#9660;</span>
+          </div>
+          <div class="section-body" id="personal">
+            <p>Personal information details go here.</p>
+          </div>
+
+          <div class="section-header" data-target="educational">
+            <span class="icon-badge">
+              <svg viewBox="0 0 24 24"><path d="M2 8l10-5 10 5-10 5-10-5z"/><path d="M6 10.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-5.5"/></svg>
+            </span>
+            <span class="label">EDUCATIONAL INFORMATION</span>
+            <span class="chevron">&#9660;</span>
+          </div>
+          <div class="section-body" id="educational">
+            <p>Educational information details go here.</p>
+          </div>
+
+          <div class="section-header" data-target="family">
+            <span class="icon-badge">
+              <svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.6"/><path d="M2 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><path d="M13 20c0-2.6 2-4.3 4.5-4.3S22 17.4 22 20"/></svg>
+            </span>
+            <span class="label">FAMILY INFORMATION</span>
+            <span class="chevron">&#9660;</span>
+          </div>
+          <div class="section-body" id="family">
+            <p>Family information details go here.</p>
+          </div>
+
+          <div class="section-header" data-target="proctor">
+            <span class="icon-badge">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.5-7 8-7s8 3 8 7"/><path d="M9 20v-3M15 20v-3"/></svg>
+            </span>
+            <span class="label">PROCTOR INFORMATION</span>
+            <span class="chevron">&#9660;</span>
+          </div>
+          <div class="section-body" id="proctor">
+            <p>Proctor information details go here.</p>
+          </div>
+
+          <div class="section-header open" data-target="hostel">
+            <span class="icon-badge">
+              <svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>
+            </span>
+            <span class="label">HOSTEL INFORMATION</span>
+            <span class="chevron">&#9660;</span>
+          </div>
+          <div class="section-body open" id="hostel">
+            <table class="info-table">
+              <tr>
+                <td>Application Number</td>
+                <td>2024253675</td>
+              </tr>
+              <tr>
+                <td>Register Number</td>
+                <td>24BSA10122</td>
+              </tr>
+              <tr>
+                <td>Block Name</td>
+                <td>MENS HOSTEL BLOCK I PHASE-A (BOYS HOSTEL - Block )</td>
+              </tr>
+              <tr>
+                <td>Room No.</td>
+                <td>A123</td>
+              </tr>
+              <tr>
+                <td>Bed Type</td>
+                <td>4- BED -NANF</td>
+              </tr>
+              <tr>
+                <td>Mess Information</td>
+                <td>NON VEG - RASSANCE CATERERS</td>
+              </tr>
+            </table>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script>
+  document.querySelectorAll('.section-header').forEach(function(header){
+    header.addEventListener('click', function(){
+      var target = document.getElementById(header.getAttribute('data-target'));
+      var isOpen = header.classList.contains('open');
+      header.classList.toggle('open', !isOpen);
+      target.classList.toggle('open', !isOpen);
+    });
+  });
+</script>
+
+</body>
+</html>
